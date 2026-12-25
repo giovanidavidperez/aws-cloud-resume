@@ -1,0 +1,131 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  AWS Cloud Resume Challenge - Giovani David Perez.
+  Static resume website on S3, with a visitor counter powered by
+  API Gateway (HTTP API) -> Lambda (Python 3.12) -> DynamoDB.
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 128
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # 1. S3 bucket that hosts the static resume website (frontend/)
+  # ---------------------------------------------------------------------------
+  WebsiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      # Public website hosting: allow a public bucket policy (read-only for objects)
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: false
+        RestrictPublicBuckets: false
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  WebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebsiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: PublicReadForWebsite
+            Effect: Allow
+            Principal: '*'
+            Action: s3:GetObject
+            Resource: !Sub '${WebsiteBucket.Arn}/*'
+
+  # ---------------------------------------------------------------------------
+  # 2. DynamoDB table that stores the visitor count (one item: id = "visitors")
+  # ---------------------------------------------------------------------------
+  VisitorCountTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  # ---------------------------------------------------------------------------
+  # 3. Lambda function (Python 3.12) that increments and returns the count
+  # ---------------------------------------------------------------------------
+  VisitorCountFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-visitor-count'
+      CodeUri: backend/
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      Architectures:
+        - arm64
+      Description: Increments and returns the resume visitor count.
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref VisitorCountTable
+          COUNTER_ID: visitors
+          ALLOWED_ORIGIN: '*'
+      Policies:
+        # Least privilege: only read and update items in this one table
+        - Statement:
+            - Sid: VisitorCounterReadWrite
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:UpdateItem
+              Resource: !GetAtt VisitorCountTable.Arn
+      Events:
+        IncrementVisitor:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VisitorApi
+            Path: /visitors
+            Method: POST
+        GetVisitorCount:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VisitorApi
+            Path: /visitors
+            Method: GET
+
+  # ---------------------------------------------------------------------------
+  # 4. HTTP API (API Gateway) with CORS enabled for the browser frontend
+  # ---------------------------------------------------------------------------
+  VisitorApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Description: Visitor counter API for the Cloud Resume website
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+Outputs:
+  WebsiteURL:
+    Description: URL of the resume website hosted on S3
+    Value: !GetAtt WebsiteBucket.WebsiteURL
+  WebsiteBucketName:
+    Description: Name of the S3 bucket (use it with "aws s3 sync")
+    Value: !Ref WebsiteBucket
+  VisitorApiUrl:
+    Description: Base URL of the visitor counter API (paste into frontend/app.js)
+    Value: !GetAtt VisitorApi.ApiEndpoint
+  DynamoDBTableName:
+    Description: Name of the DynamoDB table storing the visitor count
+    Value: !Ref VisitorCountTable

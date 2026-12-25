@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cloud resume of Giovani David Perez, an aspiring AWS cloud practitioner." />
+  <title>Giovani David Perez | Cloud Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <a class="brand" href="#top">GDP<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark or light mode">🌓</button>
+    </nav>
+
+    <div id="top" class="container hero-content">
+      <p class="eyebrow">Cloud Resume · Hosted on AWS</p>
+      <h1>Giovani David Perez</h1>
+      <!-- Edit with your details: your headline / target role -->
+      <p class="headline">Aspiring Cloud Engineer · AWS Cloud Practitioner</p>
+
+      <div class="hero-actions">
+        <!-- Edit with your details: replace "#" with your résumé PDF link or contact email -->
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#projects">See my projects</a>
+      </div>
+
+      <!-- Live visitor counter (filled in by app.js) -->
+      <div class="visitor-badge" id="visitor-badge" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="visitor-text">Loading visitor count…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="card">
+      <h2>About me</h2>
+      <!-- Edit with your details: write 2–3 sentences about yourself and your cloud goals -->
+      <p>
+        Hi, I'm Giovani! I've completed all <strong>13 modules of AWS Cloud Practitioner Essentials</strong>
+        and I'm building hands-on projects to grow my cloud skills. This website is my first AWS project:
+        a serverless cloud resume with a live visitor counter.
+      </p>
+      <p class="placeholder">✏️ Edit with your details: add your background, location, and what you're looking for.</p>
+    </section>
+
+    <section id="certifications" class="card">
+      <h2>Certifications &amp; training</h2>
+      <ul class="timeline">
+        <li>
+          <span class="timeline-title">AWS Cloud Practitioner Essentials</span>
+          <span class="timeline-meta">Amazon Web Services · Completed (13 modules)</span>
+        </li>
+        <!-- Edit with your details: add certifications, e.g. AWS Certified Cloud Practitioner -->
+        <li class="placeholder">
+          <span class="timeline-title">✏️ Edit with your details: next certification</span>
+          <span class="timeline-meta">e.g. AWS Certified Cloud Practitioner</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Skills</h2>
+      <div class="chips">
+        <span class="chip">Amazon S3</span>
+        <span class="chip">AWS Lambda</span>
+        <span class="chip">Amazon API Gateway</span>
+        <span class="chip">Amazon DynamoDB</span>
+        <span class="chip">AWS IAM</span>
+        <span class="chip">AWS SAM</span>
+        <span class="chip">Python</span>
+        <span class="chip">Git &amp; GitHub</span>
+        <!-- Edit with your details: add more skills -->
+        <span class="chip chip-placeholder">✏️ Add a skill</span>
+      </div>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="project">
+          <h3>AWS Cloud Resume</h3>
+          <p>
+            This serverless resume website: static hosting on Amazon S3, a visitor counter built with
+            API Gateway, AWS Lambda (Python) and Amazon DynamoDB, deployed with AWS SAM.
+          </p>
+          <p class="tags">S3 · API Gateway · Lambda · DynamoDB · SAM</p>
+          <!-- Edit with your details: link to this project's GitHub repository -->
+          <a href="https://github.com/giovanidavidperez/aws-cloud-resume" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <!-- Edit with your details: duplicate this card for each new project -->
+        <article class="project placeholder">
+          <h3>✏️ Edit with your details: next project</h3>
+          <p>Describe your next cloud project here: what it does and which AWS services it uses.</p>
+          <p class="tags">Service · Service · Service</p>
+          <a href="#">View on GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Experience &amp; education</h2>
+      <ul class="timeline">
+        <!-- Edit with your details: add jobs, internships, volunteering, or education -->
+        <li class="placeholder">
+          <span class="timeline-title">✏️ Edit with your details: role or program</span>
+          <span class="timeline-meta">Organization · Year – Year</span>
+          <p>One or two lines about what you did and what you learned.</p>
+        </li>
+        <li class="placeholder">
+          <span class="timeline-title">✏️ Edit with your details: education</span>
+          <span class="timeline-meta">School · Year – Year</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Let's connect</h2>
+      <div class="socials">
+        <a class="btn btn-ghost" href="https://github.com/giovanidavidperez" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/giovanidavidperez/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Edit with your details: replace "#" with your X (Twitter) profile URL -->
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">X (add your link)</a>
+        <!-- Edit with your details: replace with your email address -->
+        <a class="btn btn-ghost" href="mailto:your.email@example.com">Email (add yours)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Giovani David Perez · Built with AWS S3, API Gateway, Lambda &amp; DynamoDB</p>
+    <p class="footer-count" id="visitor-footer">Visitors: —</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
